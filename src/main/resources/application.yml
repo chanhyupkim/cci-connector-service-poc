@@ -1,0 +1,33 @@
+server:
+  port: 8083
+
+management:
+  endpoints:
+    web:
+      base-path: /status
+      exposure:
+        include: health,prometheus
+  endpoint:
+    health:
+      show-details: always
+      show-components: always
+
+spring:
+  application:
+    name: cci-connector-service
+
+azure:
+  iothub:
+    connection-string: ${AZURE_IOTHUB_CONNECTION_STRING:}
+    eventhub:
+      connection-string: ${AZURE_IOTHUB_EVENTHUB_CONNECTION_STRING:}
+      consumer-group: cci-connector
+      eventhub-name: chanhyup-test-iot-hub
+
+  storage:
+    blob:
+      connection-string: ${AZURE_STORAGE_BLOB_CONNECTION_STRING:}
+      container-name: telemetry-checkpoints
+
+logging:
+  config: classpath:log4j2.xml

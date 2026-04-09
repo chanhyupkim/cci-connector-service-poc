@@ -1,0 +1,10 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cci-connector-service
+spec:
+  template:
+    spec:
+      containers:
+        - image: hqdevaksregistry.azurecr.io/cci-connector-service:latest
+          name: cci-connector-service

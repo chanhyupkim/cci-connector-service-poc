@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cci-connector-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cci-connector-service
+  template:
+    metadata:
+      labels:
+        app: cci-connector-service
+    spec:
+      containers:
+        - name: cci-connector-service
+          image: hqdevaksregistry.azurecr.io/cci-connector-service:latest
+          imagePullPolicy: Always
+          readinessProbe:
+            httpGet:
+              path: /status/health
+              port: 8083
+            initialDelaySeconds: 20
+            periodSeconds: 30
+            failureThreshold: 5
+          livenessProbe:
+            httpGet:
+              path: /status/health
+              port: 8083
+            initialDelaySeconds: 180
+            periodSeconds: 30
+            failureThreshold: 10
+          resources:
+            requests:
+              cpu: 2000m
+              memory: 5000Mi
+            limits:
+              cpu: 3000m
+              memory: 6000Mi
+          ports:
+            - containerPort: 8083
+            - containerPort: 5701
+          envFrom:
+            - configMapRef:
+                name: cci-connector-config
+            - secretRef:
+                name: cci-connector-secret
